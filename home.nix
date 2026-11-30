@@ -51,6 +51,7 @@
   home.packages = [
     pkgs.nixd
     pkgs.obs-studio
+    pkgs.nextcloud-client
 
     # Hyprland required packages i use
     pkgs.hyprpaper
@@ -78,12 +79,12 @@
     pkgs.haruna
     pkgs.easyeffects
     #pkgs.gimp
-    #pkgs.blender # Maybe Someday
+    pkgs.blender # Maybe Someday
 
     # Internet Browser
     pkgs.chromium
     pkgs.vivaldi
-    pkgs.brave
+    #pkgs.brave
 
     # Utilities
     pkgs.digikam
