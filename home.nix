@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ inputs, config, lib, pkgs, ... }:
 
 {
   home.activation.linkDesktopApplications =
@@ -6,16 +6,16 @@
       appdir="${config.xdg.dataHome}/applications"
       manifest="${config.xdg.dataHome}/nix-desktop-files.manifest"
       new=$(mktemp)
-  
+
       run mkdir -p "$appdir"
-  
+
       # Copy/overwrite in place (no delete-first gap)
       for src in ${config.home.profileDirectory}/share/applications/*.desktop; do
         name=$(basename "$src")
         run install -m 755 "$src" "$appdir/$name"
         echo "$name" >> "$new"
       done
-  
+
       # Remove only entries from apps you uninstalled
       if [ -f "$manifest" ]; then
         grep -vxF -f "$new" "$manifest" | while IFS= read -r f; do
@@ -23,7 +23,7 @@
         done || true
       fi
       run mv "$new" "$manifest"
-  
+
       run ${pkgs.desktop-file-utils}/bin/update-desktop-database -q "$appdir"
     '';
   xdg.enable = true;
@@ -50,6 +50,7 @@
 
   home.packages = [
     pkgs.nixd
+    pkgs.nil
     pkgs.obs-studio
     pkgs.nextcloud-client
 
@@ -64,22 +65,20 @@
     pkgs.hyprlock # Lock Screen
     # pkgs.hyprmod # settings for hyprland
 
-
-
     # basic utilities
     # pkgs.fastfetch
     pkgs.ntfs3g
     pkgs.proton-vpn
     pkgs.uv
-    pkgs.rquickshare
+    # pkgs.rquickshare
     #pkgs.github-desktop
     pkgs.simple-scan
 
     # Media player/audio/image viewer
     pkgs.haruna
     pkgs.easyeffects
-    #pkgs.gimp
-    pkgs.blender # Maybe Someday
+    # pkgs.gimp
+    # pkgs.blender # Maybe Someday
 
     # Internet Browser
     pkgs.chromium
@@ -125,7 +124,7 @@
     pkgs.drawio
 
     # System Monitoring/terminal
-    pkgs.wezterm
+    # pkgs.wezterm # trying official wezterm docs way of doing things for flake
     pkgs.btop
     #pkgs.gparted
     pkgs.lact
@@ -134,9 +133,12 @@
     # Password Manager
     pkgs.proton-pass
     pkgs.ente-auth
+    pkgs.bitwarden-desktop
 
     # Music
     pkgs.spotify
+
+    
 
     # # It is sometimes useful to fine-tune packages, for example, by applying
     # # overrides. You can do that directly here, just don't forget the
@@ -200,5 +202,10 @@
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
+
+  programs.wezterm = {
+    enable = true;
+    package = inputs.wezterm.packages.${pkgs.system}.default;
+  };
 
 }

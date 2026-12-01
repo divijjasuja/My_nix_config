@@ -13,10 +13,11 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    wezterm.url = "github:wezterm/wezterm?dir=nix";
   };
 
   outputs =
-    { nixpkgs, home-manager, ... }:
+    inputs @ { nixpkgs, home-manager, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -30,6 +31,7 @@
         modules = [ ./home.nix ];
 
         # Optionally use extraSpecialArgs
+        extraSpecialArgs = {inherit inputs;};
         # to pass through arguments to home.nix
       };
     };
