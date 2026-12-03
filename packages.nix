@@ -1,6 +1,7 @@
 {inputs, pkgs,...}:
 {
   home.packages = [
+    pkgs.git-lfs
     pkgs.nixd
     pkgs.nil
     pkgs.obs-studio
