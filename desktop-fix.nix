@@ -1,6 +1,5 @@
 {config, lib, pkgs, ... }:
 {
-  home.file."import-test.txt".text = "it works";
   home.activation.linkDesktopApplications =
     lib.hm.dag.entryAfter [ "writeBoundary" "createXdgUserDirectories" ] ''
       appdir="${config.xdg.dataHome}/applications"
