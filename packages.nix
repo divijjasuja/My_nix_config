@@ -21,7 +21,7 @@
     # basic utilities
     # pkgs.fastfetch
     pkgs.ntfs3g
-    pkgs.proton-vpn
+    # pkgs.proton-vpn
     pkgs.uv
     # pkgs.rquickshare
     #pkgs.github-desktop
@@ -49,6 +49,7 @@
     # pkgs.thunderbird
     pkgs.ferdium
     pkgs.p7zip
+    pkgs.claude-code
 
     # Editors/ide
     pkgs.zed-editor

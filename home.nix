@@ -53,10 +53,12 @@
   #
   #  /etc/profiles/per-user/divij/etc/profile.d/hm-session-vars.sh
   #
+  
   home.sessionVariables = {
     # EDITOR = "emacs";
     GTK_USE_PORTAL=1;
   };
+  systemd.user.sessionVariables.SECURE_KEY_CONTAINER_BACKEND = "keyctl";
   targets.genericLinux.enable = true;
 
   # Optional explicitly (but not needed)
