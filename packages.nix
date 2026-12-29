@@ -8,19 +8,23 @@
     pkgs.nextcloud-client
 
     # Hyprland required packages i use
-    pkgs.hyprpaper
-    pkgs.awww #both for wallpaper
+    pkgs.hyprpaper # wallpaper but simpler (images)
+    pkgs.awww # wallpaper with gif and animations, animated transitions
     pkgs.networkmanagerapplet # Network Manager applet
     pkgs.waybar # Status Bar
     pkgs.font-awesome
     pkgs.cliphist # clipboard
-    pkgs.lxqt.lxqt-policykit # Authentication
-    pkgs.hyprlock # Lock Screen
+    pkgs.brightnessctl # brightness in hyprland
+    pkgs.playerctl # media keys
+    pkgs.grim # screenshot in hyprland
+    pkgs.slurp
+    # pkgs.lxqt.lxqt-policykit # Authentication # using original polkit comes with kde instead
+    # pkgs.hyprlock # Lock Screen
     # pkgs.hyprmod # settings for hyprland
 
     # basic utilities
     # pkgs.fastfetch
-    pkgs.ntfs3g
+    # pkgs.ntfs3g
     # pkgs.proton-vpn
     pkgs.uv
     # pkgs.rquickshare
@@ -35,7 +39,7 @@
 
     # Internet Browser
     pkgs.chromium
-    pkgs.vivaldi
+    # pkgs.vivaldi
     #pkgs.brave
 
     # Utilities
@@ -54,9 +58,9 @@
     # Editors/ide
     pkgs.zed-editor
     pkgs.vscode # flatpak implementation
-    pkgs.nano
+    # pkgs.nano
     pkgs.android-studio
-    pkgs.thonny
+    # pkgs.thonny
     pkgs.texliveFull
 
     # Development Platform/Programming Languages
@@ -70,7 +74,7 @@
           '';
     })
     # pkgs.rustup
-    pkgs.cmake
+    # pkgs.cmake
     pkgs.glfw
 
     # Note Making
